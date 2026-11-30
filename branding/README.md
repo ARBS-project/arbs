@@ -34,4 +34,9 @@ outline inside the arch, and a soft wave inside the gamepad.
 - **arbs-h** (ARBS-H 0.3.1): `branding/arbs.ico` (sunshine.exe, tool exes, installer and uninstaller), tray icons and web
   copies under `src_assets/common/assets/web-legacy/public/images/`, `web/public/images/`, `web-arbs/public/images/`.
   The older Vibepollo / Apollo icon files stay in that repository; only the references changed.
-- **arbs-w**, **arbs-a**: in a later update of each (not yet).
+- **arbs-w** (ARBS-W 0.1.2): `ico/arbs.ico` as the exe icon resource, the PNG sizes (16 / 20 / 24 small-size versions,
+  32 and up) for the window and task bar icon, and `web/icon.svg` for the streaming window. The Moonlight icon files
+  stay in that repository; only the references changed.
+- **arbs-a** (ARBS-A 0.1.1): the adaptive launcher icon from `android/res/` (foreground, monochrome, background
+  #c2410c) and the older-Android mipmap PNGs. The TV banner and the TV channel picture are not changed (no ARBS
+  source for them).
