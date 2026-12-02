@@ -32,6 +32,13 @@ for excluded in scripts drivers/sunshine drivers/vhf-gamepad config README-porta
   if [ -e "$ARBS_R1A_STAGE/$excluded" ]; then rm -rf "$ARBS_R1A_STAGE/$excluded"; echo "excluded: $excluded"; fi
 done
 cp -f "$ARBS_BUILD/tools/sunshinesvc.exe" "$ARBS_R1A_STAGE/tools/sunshinesvc.exe"
+# PAD1 (0.3.5, EA-PAD1-R-03): the official signed ViGEmBus 1.22.0 installer (nefarius/ViGEmBus GitHub release), unchanged,
+# into drivers\vigembus. arbs-h-vigembus-stage.ps1 downloads it once into the cache and accepts it only when size, SHA-256
+# and the Authenticode signer match the values pinned in arbs-h-setup.ps1 (the installer checks it again before it runs).
+"$(cygpath -u "${SYSTEMROOT:-C:/Windows}")/System32/WindowsPowerShell/v1.0/powershell.exe" -NoProfile -NonInteractive -ExecutionPolicy Bypass \
+  -File "$(cygpath -w "$ARBS_SRC/packaging/windows/arbs-h/arbs-h-vigembus-stage.ps1")" \
+  -Destination "$(cygpath -w "$ARBS_R1A_STAGE/drivers/vigembus")" \
+  -Cache "$(cygpath -w "${ARBS_VIGEMBUS_CACHE:-$ARBS_BUILD/vigembus-downloads}")"
 stage_list="${ARBS_EVIDENCE_DIR:-$ARBS_ROOT/evidence/R1a}/c_stage_list.txt"
 (cd "$ARBS_R1A_STAGE" && find . -type f | sort) > "$stage_list"
 echo "stage files: $(wc -l < "$stage_list")"
